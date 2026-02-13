@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffe6f0;
+  font-family:Arial;
+  overflow:hidden;
+}
+
+.card{text-align:center;}
+
+h1{
+  color:#ff4d94;
+  margin-bottom:15px;
+  animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+  from{transform:translateY(0)}
+  to{transform:translateY(-10px)}
+}
+
+.valentine-gif{
+  width:220px;
+  margin-bottom:15px;
+  animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+button{
+  padding:12px 25px;
+  font-size:1.2em;
+  margin:10px;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+#yesBtn{background:#ff4d94;color:white;}
+#noBtn{background:#ddd;}
+
+.heart{
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#ff4d94;
+  clip-path: polygon(50% 0%, 61% 12%, 75% 12%, 85% 25%, 85% 40%, 50% 100%, 15% 40%, 15% 25%, 25% 12%, 39% 12%);
+  animation:floatUp 3s linear forwards;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-200px);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1 id="question">Will you be my Valentine?</h1>
+
+<img id="gif"
+src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExY3lkN3BpaTV0bnJkdjgzc2c0bTNvNTE2OWxyMng4dGI5Y2xkNXdkYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KztT2c4u8mYYUiMKdJ/giphy.gif"
+class="valentine-gif">
+
+<div>
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 😢</button>
+</div>
+
+<div id="hearts"></div>
+</div>
+
+<script>
+const yes=document.getElementById("yesBtn");
+const no=document.getElementById("noBtn");
+const gif=document.getElementById("gif");
+const q=document.getElementById("question");
+const hearts=document.getElementById("hearts");
+
+let scale=1;
+
+yes.onclick=()=>{
+gif.src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bzFhZjE5OTg2dzVid3l3a2kwMDd1ZmJ4ZWpod3N1ZXR6czRwdHA5YiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/yc2pHdAoxVOrJ2m5Ha/giphy.gif";
+q.innerHTML="YAYYYY 💖🥰";
+yes.style.display="none";
+no.style.display="none";
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.style.left=Math.random()*window.innerWidth+"px";
+hearts.appendChild(h);
+setTimeout(()=>h.remove(),3000);
+},300);
+}
+
+no.onclick=()=>{
+scale+=0.3;
+yes.style.transform=`scale(${scale})`;
+
+gif.src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzBjbG02OTRsN3A3OTc4OTR0dzJvaWJ3d21uejZxb3VucGg4MDltciZlcD12MV9naWZzX3NlYXJjaCZjdD1n/fhLgA6nJec3Cw/giphy.gif";
+}
+</script>
+
+</body>
+</html>
